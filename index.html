@@ -129,7 +129,8 @@ footer a{color:var(--red);font-weight:800}
 .panel-inner{padding:4px 16px 16px}
 .seek-row{display:flex;align-items:center;gap:10px;font-size:12px;color:#e8cba0;font-variant-numeric:tabular-nums}
 input[type=range]{flex:1;accent-color:var(--gold2);height:36px;cursor:pointer}
-.style-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:8px 0 10px}
+.style-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:8px 0 10px}
+@media(max-width:560px){.style-tabs{grid-template-columns:repeat(3,1fr)}}
 .style-tabs button{border:1px solid rgba(255,233,189,.3);background:rgba(255,243,220,.07);color:#ffe9bd;border-radius:14px;padding:9px 2px;font-weight:900;font-size:13.5px;line-height:1.35}
 .style-tabs button small{display:block;font-weight:500;font-size:11px;color:#d9b98c}
 .style-tabs button.on{background:linear-gradient(135deg,#f2d38a,#c9962e);color:#3a1c05;border-color:transparent}
@@ -228,7 +229,7 @@ input[type=range]{flex:1;accent-color:var(--gold2);height:36px;cursor:pointer}
   <footer>
     <p><strong>尋星·聖誕樂章</strong>｜新北市中和區光復國小管樂團 2026 冬季音樂會<br>
     演出單位：管樂團 A 團、B 團、預備團（P 團）、家長管樂團　·　指揮：陳順發、陳畊宇、張守莊老師</p>
-    <p>照片直接連結自 <a href="https://drive.google.com/drive/folders/1E7LP3vCOG2TmPM3AqyWf7w28Pf5d6BqS?usp=drive_link" target="_blank" rel="noopener">Google Drive 原始相簿</a>（共 1,115 張）；背景音樂由 YouTube 原音播放，點播放器可切換三種風格，或在「自選音樂」貼上自己的連結播放。</p>
+    <p>照片直接連結自 <a href="https://drive.google.com/drive/folders/1E7LP3vCOG2TmPM3AqyWf7w28Pf5d6BqS?usp=drive_link" target="_blank" rel="noopener">Google Drive 原始相簿</a>（共 1,115 張）；背景音樂由 YouTube 原音播放，皆選 1 小時以上的長版，並標示無廣告或無中插廣告；點播放器可切換聖誕器樂、爵士咖啡館、古典弦樂、管樂四種風格，或在「自選音樂」貼上自己的連結播放。</p>
   </footer>
 </main>
 
@@ -402,21 +403,25 @@ lb.addEventListener('touchend',function(e){
 
 /* ---------- music: dynamic island + YouTube ---------- */
 var STYLES=[
- {name:'聖誕器樂',sub:'平安夜 · 鐘聲頌歌',tracks:[
-   {id:'7kk8bUIZBXI',title:'Silent Night 平安夜',artist:'Peder B. Helland'},
-   {id:'tamy_K2jmW0',title:'O Holy Night 聖善夜',artist:'Peder B. Helland'},
-   {id:'e9GtPX6c_kg',title:'Carol of the Bells 鐘聲頌歌',artist:'The Piano Guys'}]},
- {name:'爵士咖啡館',sub:'鋼琴三重奏',tracks:[
-   {id:'cT28LW42yO8',title:'Misty',artist:'Erroll Garner'},
-   {id:'ZsSulhZe1Ho',title:'Autumn Leaves 秋葉',artist:'Vince Guaraldi Trio'},
-   {id:'9K57IARhi6Q',title:'Fly Me to the Moon',artist:'Vince Guaraldi Trio'}]},
- {name:'古典弦樂',sub:'卡農 · G弦之歌',tracks:[
-   {id:'es_3F3TLJS0',title:'Canon in D 卡農',artist:'Pachelbel · 弦樂四重奏'},
-   {id:'A5we9UHF_ew',title:'Air on the G String G弦之歌',artist:'Bach · Metamorphose String Orchestra'},
-   {id:'v0Hl0CcM-A4',title:"Salut d'Amour 愛的禮讚",artist:'Elgar · Daniel Hope'}]},
+ {name:'聖誕器樂',sub:'長版 · 無中插廣告',tracks:[
+   {id:'pymGXIx4igM',title:'聖誕鋼琴頌歌合輯',artist:'3 小時 · 無中插廣告'},
+   {id:'4EviGN-hebQ',title:'雪夜聖誕鋼琴',artist:'3 小時 · 無廣告'},
+   {id:'RBarYpV1vK8',title:'聖誕音樂盒頌歌',artist:'8 小時 · 無中插廣告'}]},
+ {name:'爵士咖啡館',sub:'長版 · 無中插廣告',tracks:[
+   {id:'dz5feX92mXU',title:'聖誕爵士鋼琴與薩克斯風',artist:'2 小時多 · 無中插廣告'},
+   {id:'163tG_tbPLU',title:'冬日咖啡館鋼琴爵士',artist:'2 小時 · 無中插廣告'},
+   {id:'I0-D5W37NAM',title:'爐火旁聖誕爵士',artist:'約 2 小時 · 無廣告'}]},
+ {name:'古典弦樂',sub:'長版 · 無廣告',tracks:[
+   {id:'uky6V20d47U',title:'大提琴古典名曲合輯',artist:'3.5 小時 · 無廣告'},
+   {id:'gmvTQaPPMso',title:'電影古典名曲合輯',artist:'3 小時 · 無廣告'},
+   {id:'WSNKOHv7yYo',title:'莫札特・蕭邦・柴可夫斯基合輯',artist:'3 小時 · 無廣告'}]},
+ {name:'管樂',sub:'長版 · 銅管大樂團',tracks:[
+   {id:'XM2hgpuasjg',title:'聖誕銅管派對音樂',artist:'10 小時 · 無廣告'},
+   {id:'RwITCkBJzMs',title:'經典聖誕大樂團搖擺',artist:'1 小時多 · 無廣告'},
+   {id:'gDivrIBrLJ4',title:'1950 年代大樂團搖擺聖誕',artist:'1 小時多 · 無中插廣告'}]},
  {name:'自選音樂',sub:'貼上連結',tracks:[]}
 ];
-var CUSTOM_IDX=3;
+var CUSTOM_IDX=4;
 var island=document.getElementById('island'),playBtn=document.getElementById('playBtn'),
     playIcon=document.getElementById('playIcon'),nowTitle=document.getElementById('nowTitle'),
     nowStyle=document.getElementById('nowStyle'),styleTabs=document.getElementById('styleTabs'),
